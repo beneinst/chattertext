@@ -48,3 +48,17 @@ checkpoints/
 **/*.wav
 venv_chatterbox/
 venv_chatterbox-notebook/
+# Backups & extra audio/temp files
+*.bak
+*.mp3
+*.flac
+*.ogg
+*.log
+
+# Model weights outside checkpoints/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.gguf
+1.Output/

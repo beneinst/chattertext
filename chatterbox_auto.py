@@ -1,6 +1,6 @@
 # Script generato da ChatterText v3.0 + Chatterbox Multilingual V3
-# Stile: solenne  |  Pause Naturali: True  |  Noise gate: -50.0dB
-# RMS target: -18.0dB  |  Pause scale: 1.35x  |  Pulizia aggressiva: False
+# Stile: narrativa  |  Pause Naturali: True  |  Noise gate: -50.0dB
+# RMS target: -18.0dB  |  Pause scale: 1.00x  |  Pulizia aggressiva: False
 import os,re,sys,random,inspect,torch,torchaudio as ta,pathlib,time
 if sys.platform=='win32':
     import io
@@ -30,67 +30,16 @@ except Exception as e:
     exit(2)
 print('Modello su {}!'.format(DEVICE.type.upper()))
 chunks=[
-  "[V2_solenne]\nCapitolo Ventiduesimo.\nAbitare le domande.\n.\n.\n.\n.\n.\n[/V2_solenne]",
-  "[V1_riflessivo]\nSono uscito, almeno nel pensiero, molte volte.\nHo aperto una porta,\nattraversato una strada,\nimmaginato un paese diverso.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nOgni volta credevo che il movimento bastasse\na separare ciò che avevo vissuto\nda ciò che sarebbe venuto.\nPoi una domanda mi raggiungeva nel luogo nuovo,\ne capivo di averla portata con me.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nNon tutte le domande chiedono una risposta immediata.\nAlcune hanno bisogno di restare accanto a noi\nfinché l'esperienza non offre parole più precise.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nIl rischio è trasformarle in una casa chiusa,\narredare ogni stanza con la stessa paura\ne dimenticare le finestre.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nAbitare una domanda non significa rinunciare a uscirne.\nsignifica darle uno spazio\nche non coincida con l'intera vita.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nall'inizio di questo percorso cercavo soprattutto una causa.\nSentivo che qualcosa aveva contaminato il pensiero e i rapporti,\ne volevo individuarlo.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nNel tempo ho incontrato cause differenti.\nferite reali,\nincomprensioni,\nlimiti personali,\nregole ingiuste,\n.\nimmagini diventate troppo grandi.\n.\nNessuna spiegazione, da sola,\ncontiene tutto ciò che è accaduto.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nRiconoscerlo non cancella il dolore.\nMi impedisce però di consegnarlo a una figura onnipotente.\nSe il male è ovunque,\nogni gesto perde valore prima ancora di essere compiuto.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nSe invece provo a distinguere,\nposso vedere dove intervenire\ne dove devo accettare ciò che non dipende da me.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nLa differenza è piccola soltanto in apparenza.\nrestituisce una misura alle cose.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nPer anni ho cercato una perfezione capace di garantire il bene.\nImmaginavo un sistema senza errori,\nun programma nel quale ogni persona trovasse il proprio posto\ne nessuno potesse danneggiare gli altri.\n.\n.\n[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nEra un desiderio di giustizia,\nma conteneva anche la paura dell'imprevisto.\nUna vita perfettamente programmata\nnon lascerebbe spazio alla libertà\nche dice di voler proteggere.\n.\n.\n[/V1_riflessivo]",
-  "[V1_calmo]\nOra penso a un bene incompleto, quotidiano.\nNon incompleto perché insufficiente o falso,\nma perché affidato a esseri umani\nche possono correggersi.\n.\n.\n.\n[cont]\n[/V1_calmo]",
-  "[V1_calmo]\nè il bene di chi ascolta senza comprendere tutto,\ndi chi torna dopo essersi allontanato,\ndi chi riconosce un errore\nprima che diventi una condanna.\n.\n.[cont]\n[/V1_calmo]",
-  "[V1_calmo]\nNon ha la luce assoluta delle mie visioni,\nma permette di vedere il passo successivo.\n.\n.\n[/V1_calmo]",
-  "[V1_riflessivo]\nLe immagini rimangono.\nNon voglio espellerle dal pensiero come fàil pericolosi.\nIl labirinto,\n.\nil mostro,\nla nuvola,\nl'isola,\nil computer con più cuori.\nciascuna ha custodito un momento della mia ricerca.\n.\n.\n[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nPosso guardarle come si guardano vecchi disegni,\nriconoscendo la mano che li ha tracciati\ne la vita che allora tentavano di rappresentare.\n.\n.\n[/V1_riflessivo]",
-  "[V1_intimo]\nPenso a mia madre,\nalla luce che ho riconosciuto\nnella sua forza e nel suo amore.\n.\n.[cont]\n[/V1_intimo]",
-  "[V1_intimo]\nUna dedica occupa poche righe,\nma dietro quelle righe esistono\nanni,\n\nattenzioni,\n\nsilenzi,\n\npreoccupazioni.\n.\nNessuna parola li contiene interamente.[cont]\n[/V1_intimo]",
-  "[V1_intimo]\nScrivere il suo nome all'inizio del libro\nsignifica ricordare\nche la ricerca non nasce soltanto dalla solitudine.\n.\nqualcuno ci accompagna\nanche quando attraversiamo stanze interiori,\nin cui non può entrare al nostro posto.\n.\n.\n[/V1_intimo]",
-  "[V1_gentile]\nLe relazioni chiedono vicinanza e confini.\nHo desiderato essere compreso\nfino a confondere talvolta\nla comprensione con l'accordo.\n.\n.[cont]\n[/V1_gentile]",
-  "[V1_gentile]\nOra mi sembra possibile restare accanto a qualcuno,\nanche quando le nostre interpretazioni non coincidono.\n.\n.\n[cont]\n[/V1_gentile]",
-  "[V1_gentile][e1]\nNon ogni distanza è abbandono,\nnon ogni vicinanza è salvezza.\n.\nOccorre imparare il movimento\nche permette a due persone di respirare.\n.\n.\n[/V1_gentile]",
-  "[V1_riflessivo]\nIl corpo continua a indicarlo.\nHa fame,\nsonno,\nbisogno di movimento e di quiete.\n.\nPer molto tempo ho trattato queste richieste\ncome interruzioni del pensiero.\n.\nAdesso mi sembrano parte della conoscenza.\n.\n.\n[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nUna mente stanca vede diversamente,\nuna passeggiata modifica il ritmo delle domande,\n.\nil respiro ricorda che esistiamo\nprima di aver completato ogni spiegazione.\n.\n.\n[/V1_riflessivo]",
-  "[V1_calmo]\nFuori c'è ancora il cane che aspetta,\nuna strada dopo la pioggia,\nun caffè possibile.\n.\nSono immagini già incontrate,\nma il loro ritorno non è una ripetizione perfetta.\nOgni giornata le dispone in modo nuovo.\n.\n[cont]\n[/V1_calmo]",
-  "[V1_calmo]\nIl presente possiede questa umiltà.\nnon pretende di essere definitivo,\neppure è l'unico tempo\nin cui posso compiere un gesto.\n.\n.\n[/V1_calmo]",
-  "[V1_deciso]\nNon desidero una rassegnazione elegante.\nEsistono sofferenze che devono essere dette,\ndiritti da difendere,\ncondizioni da cambiare.\n.\nLa pace non consiste nel sopportare in silenzio\nciò che distrugge.\n.[cont]\n[/V1_deciso]",
-  "[V1_deciso]\nè uno spazio nel quale il conflitto può essere affrontato\nsenza trasformare ogni persona in un bersaglio,\ne senza chiedere alla vittima\ndi chiamare bene ciò che le ha fatto male.\n.\n.\n[/V1_deciso]",
-  "[V1_intimo]\nRimane la fede.\nNon ho trovato una formula\ncapace di collocare Dio fuori da ogni contraddizione.\n.\nContinuo però a cercare nella fede una relazione\ncon ciò che supera la paura e il calcolo.\n.\n[cont]\n[/V1_intimo]",
-  "[V1_intimo]\nLa speranza non mi assicura che tutto andrà come desidero.\nMi permette di non considerare definitiva\nla parte di mondo che oggi riesco a vedere.\n.\n.\n.\n[/V1_intimo]",
-  "[V1_riflessivo]\nRimane il tempo.\nHo temuto di sprecarlo aspettando una risposta,\ne forse una parte l'ho davvero perduta.\n.\nMa il tempo non è soltanto\nciò che ci sottrae possibilità.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nè anche ciò che consente a un pensiero di cambiare,\na una ferita di non essere più l'unica misura del presente,\na una persona di diventare diversa\nsenza rinnegare chi è stata.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nSe rileggo il cammino,\nvedo che la contaminazione ha mutato significato.\nall'inizio era soprattutto un'invasione,\nqualcosa da espellere.\n.\nOra contiene anche il segno della nostra permeabilità.\n.[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nSiamo toccati dagli altri,\ndai luoghi,\ndalle parole\ne dalle epoche che attraversiamo.\n.\nLa difesa è necessaria\nquando un'influenza annulla la libertà,\nma una vita completamente impermeabile\nsarebbe una solitudine senza porte.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nNon tutto ciò che entra in noi deve rimanere.\nPossiamo scègliere,\ntrasformare,\nrestituire.\n.\nUn pensiero ricevuto può essere esaminato,\ninvece di diventare un ordine.\n.\n[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nUna ferita può trovare parole che non feriscano a loro volta.\nPersino un errore può produrre conoscenza,\nse non lo nascondiamo\ne non lo confondiamo con l'intera persona.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nForse il labirinto non aveva un centro segreto.\n.\n.\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nForse era fatto dal percorso stesso,\ndalle svolte con cui cercavo una soluzione.\nLe pareti esistono,\nalcune sono state costruite da altri\ne altre da me.\n.\n[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nNon tutte cadranno.\nPosso però riconoscere il tratto di cielo visibile dall'alto\ne continuare a camminare,\nsenza chiamare ogni angolo una fine.\n.\n.\n[/V1_riflessivo]",
-  "[V1_gentile]\nChi legge arriverà qui con una mappa diversa.\nPotrà considerare eccessive alcune immagini,\nriconoscersi in altre,\nfermarsi davanti a una frase\nche io avevo quasi dimenticato.\n.\n.\n[cont]\n[/V1_gentile]",
-  "[V1_gentile]\nIl libro, affidato a un'altra coscienza,\nnon mi appartiene più nello stesso modo.\n.\nQuesta perdita di controllo non è una minaccia.\nè la condizione del confronto che cercavo.\n.\n.\n[/V1_gentile]",
-  "[V1_riflessivo]\nNon concludo dicendo che il bene ha vinto\no che il male è stato finalmente definito.\n.\nSarebbe una frase più ordinata della vita.\n.\n.\n[cont]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nConcludo sapendo che dare un nome non basta,\nma può essere l'inizio di una responsabilità,\n.\nche dubitare delle proprie immagini\nnon significa negare la propria esperienza,[join]\n[/V1_riflessivo]",
-  "[V1_riflessivo]\nche chiedere ascolto comporta anche\nla disponibilità ad ascoltare.\n.\n.\n.\n[/V1_riflessivo]",
-  "[V1_calmo]\nLa giornata mi aspetta ancora.\nPosso spegnere il computer\nsenza spegnere ciò che ho pensato.\n.\nPosso lasciare la stanza,\nportando con me soltanto ciò che serve.[cont]\n[/V1_calmo]",
-  "[V1_calmo]\nFuori non troverò un mondo privo di contraddizioni.\n.[cont]\n[/V1_calmo]",
-  "[V1_calmo]\nTroverò persone,\nstrade,\nimpegni,\npossibilità e limiti.\nla materia imperfetta\ndentro cui il bene, se esiste per noi,\ndeve diventare un gesto.\n.\n.\n[/V1_calmo]",
-  "[V1_intimo]\nAbitare le domande significa infine questo.\nnon permettere che il loro vuoto\ndivori ogni risposta già presente.\n.\n.\n.\n[/V1_intimo]",
-  "[V1_intimo][ep]\nNon possiedo la luce intera,\nma vedo abbastanza per il prossimo passo.[cont]\n[/V1_intimo]",
-  "[V1_intimo][lento]\nApro la porta.\n.\nIl labirinto non è scomparso,\n.\nsemplicemente, ora so che la mia vita\n.\nè più grande delle sue pareti.\n.\n.\n.\n.\n.\n[/V1_intimo]"
+  "Ciao Gerardo [p2] Ciao Gerardo [p2] Ciao Gerardo [p2] Ciao Gerardo [p2] Ciao Gerardo"
 ]
-AUDIO_V1="2.Voci/1pier_Giuseppe.mp3"
-AUDIO_V2="2.Voci/2Raff_Nora.wav"
-AUDIO_V3="2.Voci/1pier_Giuseppe.mp3"
-AUDIO_V4="2.Voci/1pier_Giuseppe.mp3"
-AUDIO_V5="2.Voci/1pier_Giuseppe.mp3"
-AUDIO_V6="2.Voci/1pier_Giuseppe.mp3"
-AUDIO_V7="2.Voci/1pier_Giuseppe.mp3"
-HAS2=True
+AUDIO_V1="2.Voci/1CCa38.mp3"
+AUDIO_V2="2.Voci/1CCa38.mp3"
+AUDIO_V3="2.Voci/1CCa38.mp3"
+AUDIO_V4="2.Voci/1CCa38.mp3"
+AUDIO_V5="2.Voci/1CCa38.mp3"
+AUDIO_V6="2.Voci/1CCa38.mp3"
+AUDIO_V7="2.Voci/1CCa38.mp3"
+HAS2=False
 HAS3=False
 HAS4=False
 HAS5=False
@@ -212,12 +161,12 @@ EPRESET={
         "min_p": 0.22
     }
 }
-DEF_P={'exaggeration':0.5,'cfg_weight':0.38,'temperature':0.65,'top_p':0.9,'min_p':0.08}
-SAMPLER_TOP_P=0.9
-SAMPLER_MIN_P=0.08
+DEF_P={'exaggeration':0.5,'cfg_weight':0.58,'temperature':0.6,'top_p':0.75,'min_p':0.15}
+SAMPLER_TOP_P=0.75
+SAMPLER_MIN_P=0.15
 REPETITION_PENALTY=1.2
 SEED=0
-SETTINGS_ID='e96923bda769c2dcb1bf6b49'
+SETTINGS_ID='1b7879dd56944db8d11e93f3'
 REGEN=set(int(x) for x in re.findall(r'\d+',os.environ.get('CHATTERTEXT_REGEN','')))
 def _rcfg():
     try: return max(0.0,min(1.0,float(os.environ.get('CHATTERTEXT_REGEN_CFG','').replace(',','.'))))
@@ -225,21 +174,21 @@ def _rcfg():
 REGEN_CFG=_rcfg()
 SEEN={}
 if REGEN: print('RIGENERAZIONE FORZATA blocchi {}{}'.format(sorted(REGEN),'  (cfg_weight '+str(REGEN_CFG)+')' if REGEN_CFG is not None else ''),flush=True)
-PAUSE_SCALE=1.35
-PRESET_SCALE=0.55
+PAUSE_SCALE=1.0
+PRESET_SCALE=1.0
 NOISE_GATE_DB=-50.0
 RMS_TARGET_DB=-18.0
 TRIM_DB=-45.0
 AGGRESSIVE_CLEAN=False
 NATURAL_PAUSES=True
 INNER_PAUSES=True
-INNER_SCALE=1.5
-SPLIT_COMMAS=True
+INNER_SCALE=1.0
+SPLIT_COMMAS=False
 COMMA_SCALE=1.0
 COMMA_MIN_LEFT=5
 COMMA_MIN_RIGHT=3
-CFG_MAX=0.45
-TEMPO=0.93
+CFG_MAX=None
+TEMPO=1.0
 CUR_RATE=[TEMPO]
 
 RR=re.compile(r'\[r([1-4])\]',re.IGNORECASE)

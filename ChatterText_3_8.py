@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 ChatterText - App Desktop Python v3.8 + Multilingual V3
@@ -3557,6 +3557,8 @@ class App(tk.Tk):
         base = pathlib.Path(self.vdir.get() or pathlib.Path.cwd()).resolve()
         app_dir = pathlib.Path(__file__).resolve().parent
         candidates = [
+            base / "venv_chatterbox-notebook" / "Scripts" / "python.exe",
+            app_dir / "venv_chatterbox-notebook" / "Scripts" / "python.exe",
             base / "venv_chatterbox" / "Scripts" / "python.exe",
             base / "chatterbox-env" / "Scripts" / "python.exe",
             base / "chatterbox_env" / "Scripts" / "python.exe",
